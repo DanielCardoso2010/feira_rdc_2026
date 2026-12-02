@@ -513,6 +513,20 @@
         </div>
       </div>
 
+      <!-- QR Code para acessar o site pelo celular -->
+      <div class="py-8 border-b border-slate-800 flex flex-col sm:flex-row items-center gap-6">
+        <button type="button" onclick="openQrModal()" aria-label="Ampliar QR Code" title="Clique para ampliar" class="bg-white p-2 rounded-xl shadow-lg hover:scale-105 transition-transform cursor-pointer shrink-0">
+          <canvas id="qr-footer-canvas" width="132" height="132" class="block w-[132px] h-[132px]"></canvas>
+        </button>
+        <div class="text-center sm:text-left">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-sky-400 mb-1">Acesse pelo celular</span>
+          <h4 class="text-base font-bold text-white">Escaneie o QR Code e leve o site com você</h4>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Aponte a câmera do celular para o código e veja os vídeos e fotos das práticas.</p>
+          <p id="qr-url" class="text-[11px] text-slate-500 mt-1.5 break-all"></p>
+          <button type="button" onclick="openQrModal()" class="mt-3 px-4 py-2 rounded-lg bg-slate-800 hover:bg-sky-600 text-white text-xs font-semibold transition-colors cursor-pointer">Ampliar para projetar</button>
+        </div>
+      </div>
+
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
         <p>© 2026 EEEP Paulo VI • Curso Técnico em Redes de Computadores.</p>
         <p>Pronto para hospedagem no GitHub Pages.</p>
@@ -668,7 +682,7 @@
   <!-- =====================================================================
        MODAL DE VÍDEO (LIGHTBOX)
   ====================================================================== -->
-  <div id="video-modal" class="fixed inset-0 z-60 bg-black/85 backdrop-blur-sm hidden flex items-center justify-center p-4">
+  <div id="video-modal" class="fixed inset-0 z-[60] bg-black/85 backdrop-blur-sm hidden flex items-center justify-center p-4">
     <div class="relative w-full max-w-4xl bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden shadow-2xl animate-content-reveal">
       <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-950">
         <h3 id="modal-video-title" class="text-sm font-bold text-white">Vídeo da Prática</h3>
@@ -686,7 +700,7 @@
   <!-- =====================================================================
        MODAL DE FOTO (LIGHTBOX)
   ====================================================================== -->
-  <div id="photo-modal" class="fixed inset-0 z-60 bg-black/90 backdrop-blur-sm hidden flex items-center justify-center p-4" onclick="closePhotoLightbox()">
+  <div id="photo-modal" class="fixed inset-0 z-[60] bg-black/90 backdrop-blur-sm hidden flex items-center justify-center p-4" onclick="closePhotoLightbox()">
     <div class="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl animate-content-reveal" onclick="event.stopPropagation()">
       <button type="button" onclick="closePhotoLightbox()" class="absolute top-3 right-3 z-10 p-2 rounded-full bg-black/65 text-white hover:bg-black transition-colors cursor-pointer">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -704,7 +718,7 @@
   <!-- =====================================================================
        MODAL DE ADMINISTRAÇÃO / ADICIONAR MÍDIA NO SITE (LINK OU ARQUIVO LOCAL)
   ====================================================================== -->
-  <div id="admin-modal" class="fixed inset-0 z-70 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4 overflow-y-auto">
+  <div id="admin-modal" class="fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4 overflow-y-auto">
     <div class="relative max-w-xl w-full bg-white rounded-2xl shadow-2xl overflow-hidden animate-content-reveal my-8">
       <div class="flex items-center justify-between px-6 py-4 bg-slate-900 text-white border-b border-slate-800">
         <div class="flex items-center gap-2.5">
@@ -793,6 +807,24 @@
           </div>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL DO QR CODE (ampliado para projetar / baixar)
+  ====================================================================== -->
+  <div id="qr-modal" class="fixed inset-0 z-[80] bg-black/85 backdrop-blur-sm hidden flex items-center justify-center p-4" onclick="closeQrModal()">
+    <div class="relative w-full max-w-md bg-white rounded-2xl shadow-2xl p-6 text-center animate-content-reveal" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeQrModal()" aria-label="Fechar" class="absolute top-3 right-3 p-2 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <span class="inline-block text-xs font-bold uppercase tracking-widest text-sky-700 mb-1">Feira das Profissões 2026</span>
+      <h3 class="text-lg font-extrabold text-slate-900 mb-4">Escaneie para acessar o site</h3>
+      <div class="inline-block bg-white p-2 rounded-xl border border-slate-200">
+        <canvas id="qr-modal-canvas" class="block mx-auto max-w-full h-auto"></canvas>
+      </div>
+      <p id="qr-modal-url" class="text-[11px] text-slate-500 mt-3 break-all"></p>
+      <button type="button" onclick="downloadQr()" class="mt-4 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold uppercase tracking-wider shadow-md transition-all cursor-pointer">Baixar imagem (PNG)</button>
     </div>
   </div>
 
@@ -1592,5 +1624,9 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="js/supabase-config.js"></script>
   <script src="js/supabase-midias.js"></script>
+
+  <!-- QR Code do site -->
+  <script src="js/qrcode.js"></script>
+  <script src="js/qrcode-site.js"></script>
 </body>
 </html>
