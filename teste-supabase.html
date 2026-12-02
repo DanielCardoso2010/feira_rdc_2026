@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teste do Supabase</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:30px auto;padding:0 16px;line-height:1.5}
+li{margin:10px 0}.ok{color:#198754}.erro{color:#dc3545}small{display:block;color:#555}</style></head>
+<body><h1>Teste do Supabase</h1><p>Abra esta página pelo site publicado. Pode apagá-la depois.</p>
+<ul id="r"></ul>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/supabase-config.js"></script>
+<script>
+const r=document.getElementById('r');
+const add=(ok,t,d)=>{const li=document.createElement('li');li.innerHTML=`<b class="${ok?'ok':'erro'}">${ok?'✔':'✘'} ${t}</b>${d?`<small>${d}</small>`:''}`;r.appendChild(li)};
+(async()=>{
+  const U=window.SUPABASE_URL,K=window.SUPABASE_ANON_KEY;
+  add(/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(U),'URL do projeto','Deve ser https://xxxx.supabase.co, sem /rest/v1/. Atual: '+U);
+  add(!!K&&!K.startsWith('sb_secret'),'Chave pública','Nunca use a chave sb_secret no site.');
+  const sb=supabase.createClient(U,K);
+  const t=await sb.from('midias').select('id,tipo,url,area,titulo,descricao',{count:'exact'}).limit(1);
+  add(!t.error,'Tabela "midias" com todas as colunas',t.error?t.error.message+' → rode o supabase/setup.sql no SQL Editor.':'Registros: '+t.count);
+  try{
+    const res=await fetch(U+'/storage/v1/object/public/galeria/_teste');
+    const j=await res.json().catch(()=>({}));
+    const semBucket=/bucket not found/i.test(JSON.stringify(j));
+    add(!semBucket,'Bucket "galeria" existe e é público',semBucket?'Rode o supabase/setup.sql.':'');
+  }catch(e){add(false,'Storage inacessível',e.message)}
+  const s=await sb.auth.getSession();
+  add(!s.error,'Autenticação disponível','O login é feito pelo botão "+ Adicionar Vídeo/Foto" do site.');
+})();
+</script></body></html>

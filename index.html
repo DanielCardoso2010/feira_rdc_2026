@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EEEP Paulo VI — Técnico em Redes de Computadores | Feira das Profissões 2026</title>
+  <meta name="description" content="Apresentação do Curso Técnico em Redes de Computadores da EEEP Paulo VI na Feira das Profissões 2026. Conheça nossas práticas em Hardware, Software, Redes e Eventos." />
+  
+  <!-- Tailwind CSS via CDN (não precisa instalar nada para rodar no GitHub Pages) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Fonte Inter para leitura limpa e moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            pauloGreen: '#14532d',
+            pauloGold: '#eab308',
+            techBlue: '#0284c7',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- =====================================================================
+       CSS PERSONALIZADO DO SITE (Animações, Malha Tecnológica e Transições)
+  ====================================================================== -->
+  <style>
+    /* Suporte para a animação FLIP de expansão da Guia Dedicada */
+    #dedicated-area-view {
+      will-change: transform, opacity, border-radius;
+      transform-origin: top left;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-content-reveal {
+      animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Padrão sutil de malha tecnológica para o banner principal */
+    .bg-tech-grid {
+      background-image: radial-gradient(rgba(56, 189, 248, 0.16) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Barra de rolagem estilizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-sky-600 selection:text-white">
+
+  <!-- =====================================================================
+       CABEÇALHO PRINCIPAL (Identidade Visual da EEEP Paulo VI)
+  ====================================================================== -->
+  <header id="inicio" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Lado Esquerdo: Logo Oficial da EEEP Paulo VI + Título + Ícone de Rede -->
+        <a href="#inicio" onclick="closeDedicatedView()" class="flex items-center gap-3.5 group">
+          <!-- LINHA DA IMAGEM DA LOGO DA ESCOLA -->
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-yellow-300 border-2 border-yellow-400 shadow-sm flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform overflow-hidden p-0.5">
+            <img 
+              src="img/logo-paulo6.png" 
+              onerror="this.src='https://placehold.co/120x120/ffff00/000000?text=PVI'"
+              alt="Logo EEEP Paulo VI" 
+              class="w-full h-full object-contain rounded-lg"
+            />
+          </div>
+
+          <!-- Nome da Escola e Curso -->
+          <div class="leading-tight">
+            <span class="block text-sm sm:text-base font-extrabold tracking-tight text-slate-900">
+              EEEP PAULO VI
+            </span>
+            <span class="block text-[11px] sm:text-xs font-bold tracking-wider text-sky-700 uppercase">
+              Redes de Computadores
+            </span>
+          </div>
+
+          <!-- Ícone de Topologia de Rede -->
+          <div class="hidden sm:flex items-center pl-2 border-l border-slate-200 text-slate-700 group-hover:text-sky-600 transition-colors">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <rect x="8" y="2" width="8" height="6" rx="1.2"/>
+              <path d="M12 8v4M4 12h16M4 12v3M12 12v3M20 12v3"/>
+              <rect x="2" y="15" width="4" height="5" rx="0.8"/>
+              <rect x="10" y="15" width="4" height="5" rx="0.8"/>
+              <rect x="18" y="15" width="4" height="5" rx="0.8"/>
+            </svg>
+          </div>
+        </a>
+
+        <!-- Lado Direito: Menu de Navegação Desktop -->
+        <nav class="hidden md:flex items-center space-x-1.5 lg:space-x-3">
+          <a href="#inicio" onclick="closeDedicatedView()" class="px-3 py-2 rounded-lg text-xs font-semibold tracking-wider text-slate-600 hover:text-sky-600 hover:bg-sky-50/70 uppercase transition-colors">Início</a>
+          <a href="#sobre-curso" onclick="closeDedicatedView()" class="px-3 py-2 rounded-lg text-xs font-semibold tracking-wider text-slate-600 hover:text-sky-600 hover:bg-sky-50/70 uppercase transition-colors">O Curso</a>
+          <button type="button" onclick="openDedicatedArea('hardware')" class="px-3 py-2 rounded-lg text-xs font-semibold tracking-wider text-slate-600 hover:text-amber-700 hover:bg-amber-50 uppercase transition-colors cursor-pointer">Hardware</button>
+          <button type="button" onclick="openDedicatedArea('software')" class="px-3 py-2 rounded-lg text-xs font-semibold tracking-wider text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 uppercase transition-colors cursor-pointer">Software</button>
+          <button type="button" onclick="openDedicatedArea('redes')" class="px-3 py-2 rounded-lg text-xs font-semibold tracking-wider text-slate-600 hover:text-sky-700 hover:bg-sky-50 uppercase transition-colors cursor-pointer">Redes</button>
+          <button type="button" onclick="openDedicatedArea('eventos')" class="px-3 py-2 rounded-lg text-xs font-semibold tracking-wider text-slate-600 hover:text-purple-700 hover:bg-purple-50 uppercase transition-colors cursor-pointer">Eventos</button>
+          <a href="#galeria-multimidia" onclick="closeDedicatedView(); switchMainTab('videos')" class="ml-1 px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold tracking-wider uppercase shadow-xs transition-all">Práticas</a>
+        </nav>
+
+        <!-- Botão Menu Mobile -->
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir Menu" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:text-sky-600 hover:bg-slate-100 focus:outline-none">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Dropdown Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+      <a href="#inicio" onclick="closeDedicatedView()" class="mobile-link block px-3 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider text-slate-700 hover:bg-sky-50 hover:text-sky-700">Início</a>
+      <a href="#sobre-curso" onclick="closeDedicatedView()" class="mobile-link block px-3 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider text-slate-700 hover:bg-sky-50 hover:text-sky-700">O Curso</a>
+      <button type="button" onclick="openDedicatedArea('hardware')" class="mobile-link w-full text-left block px-3 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider text-amber-700 hover:bg-amber-50">Guia: Hardware</button>
+      <button type="button" onclick="openDedicatedArea('software')" class="mobile-link w-full text-left block px-3 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider text-emerald-700 hover:bg-emerald-50">Guia: Software</button>
+      <button type="button" onclick="openDedicatedArea('redes')" class="mobile-link w-full text-left block px-3 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider text-sky-700 hover:bg-sky-50">Guia: Redes</button>
+      <button type="button" onclick="openDedicatedArea('eventos')" class="mobile-link w-full text-left block px-3 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider text-purple-700 hover:bg-purple-50">Guia: Eventos</button>
+      <a href="#galeria-multimidia" onclick="closeDedicatedView(); switchMainTab('videos')" class="mobile-link block px-3 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider text-sky-700 bg-sky-50/70">Práticas &amp; Vídeos</a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       BANNER PRINCIPAL (HERO) — Apresentação do Curso Técnico
+  ====================================================================== -->
+  <section id="sobre-curso" class="relative w-full min-h-[420px] sm:min-h-[470px] flex items-center justify-center bg-slate-950 overflow-hidden">
+    <!-- Imagem de Fundo com Efeito de Profundidade -->
+    <img 
+      src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1800&q=80" 
+      onerror="this.src='https://placehold.co/1600x600/0f172a/38bdf8?text=Curso+Tecnico+em+Redes+de+Computadores'"
+      alt="Laboratório e Infraestrutura de Redes de Computadores" 
+      class="absolute inset-0 w-full h-full object-cover object-center opacity-30 scale-105"
+    />
+    <!-- Sobreposição em Gradiente + Malha Tecnológica -->
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-950/85 via-slate-900/80 to-slate-950/95"></div>
+    <div class="absolute inset-0 bg-tech-grid opacity-60"></div>
+
+    <!-- Brilhos Decorativos Suaves -->
+    <div class="pointer-events-none absolute -top-24 left-1/4 w-80 h-80 bg-sky-500/20 rounded-full blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 right-1/4 w-80 h-80 bg-emerald-500/15 rounded-full blur-3xl"></div>
+
+    <!-- Conteúdo Centralizado -->
+    <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 py-14 sm:py-20 text-center text-white">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold uppercase tracking-widest mb-6 backdrop-blur-xs">
+        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+        Feira das Profissões 2026 • EEEP Paulo VI
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-5">
+        Curso Técnico em <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-300">Redes de Computadores</span>
+      </h1>
+
+      <p class="text-base sm:text-lg lg:text-xl text-slate-200 font-normal leading-relaxed max-w-3xl mx-auto mb-8">
+        Aqui você conhece a formação que conecta o mundo digital: da montagem e manutenção de computadores até a administração de servidores, segurança cibernética e implantação de infraestruturas de redes corporativas com estágio curricular supervisionado.
+      </p>
+
+      <!-- Botões de Ação Rápida -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-10">
+        <a href="#pilares-curso" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm shadow-lg shadow-sky-900/40 transition-all flex items-center justify-center gap-2">
+          <span>Explorar Áreas do Curso</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </a>
+        <a href="#galeria-multimidia" onclick="switchMainTab('videos')" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm backdrop-blur-xs transition-all flex items-center justify-center gap-2">
+          <svg class="w-4 h-4 text-sky-300" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <span>Ver Vídeos das Práticas</span>
+        </a>
+      </div>
+
+      <!-- Indicadores Rápidos do Curso -->
+      <div class="grid grid-cols-3 gap-3 sm:gap-6 max-w-2xl mx-auto pt-6 border-t border-white/10">
+        <div>
+          <span class="block text-xl sm:text-2xl font-extrabold text-white">3 Pilares</span>
+          <span class="text-[11px] sm:text-xs text-slate-400">Hardware, Software e Redes</span>
+        </div>
+        <div>
+          <span class="block text-xl sm:text-2xl font-extrabold text-sky-400">100% Prático</span>
+          <span class="text-[11px] sm:text-xs text-slate-400">Laboratórios Equipados</span>
+        </div>
+        <div>
+          <span class="block text-xl sm:text-2xl font-extrabold text-emerald-400">Estágio</span>
+          <span class="text-[11px] sm:text-xs text-slate-400">Vivência em Empresas</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SEÇÃO DOS 3 QUADRADINHOS (HARDWARE, SOFTWARE E REDES)
+  ====================================================================== -->
+  <section id="pilares-curso" class="py-14 sm:py-20 bg-gradient-to-b from-white to-slate-50 border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Título da Seção -->
+      <div class="text-center mb-12 sm:mb-14">
+        <span class="inline-block px-3 py-1 rounded-full bg-sky-50 border border-sky-200/80 text-sky-700 text-xs font-bold uppercase tracking-wider mb-3">
+          Matriz Curricular Técnica
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-slate-800 tracking-tight">
+          O que você aprende na prática
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-slate-500 max-w-2xl mx-auto">
+          Conheça os três pilares fundamentais da formação técnica na EEEP Paulo VI. Clique em qualquer card ou em <span class="font-semibold text-sky-600">Saiba +</span> para expandir uma guia completa com vídeos e fotos exclusivas.
+        </p>
+      </div>
+
+      <!-- Grid de 3 Colunas (Os 3 Quadradinhos) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
+
+        <!-- CARD 1: HARDWARE -->
+        <article 
+          id="card-area-hardware" 
+          onclick="openDedicatedArea('hardware', this)"
+          class="bg-white border border-slate-200/90 hover:border-amber-400 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer group relative">
+          <!-- Faixa Superior Colorida -->
+          <div class="h-1.5 w-full bg-gradient-to-r from-amber-400 to-orange-500"></div>
+
+          <div>
+            <!-- Título no Topo do Card -->
+            <div class="px-6 pt-5 pb-3.5 flex items-center justify-between border-b border-slate-100 group-hover:bg-amber-50/40 transition-colors">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+                </span>
+                <h3 class="text-lg font-bold text-slate-800 group-hover:text-amber-700 transition-colors">Hardware</h3>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100/80 px-2.5 py-0.5 rounded-full">Pilar 01</span>
+            </div>
+            
+            <!-- Imagem do Card -->
+            <div class="px-6 pt-5">
+              <div class="aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-inner">
+                <img 
+                  src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" 
+                  onerror="this.src='https://placehold.co/600x380/e2e8f0/1e293b?text=Hardware+e+Manutencao'"
+                  alt="Componentes de Hardware e Placa-Mãe" 
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+            </div>
+
+            <!-- Breve Descrição -->
+            <div class="p-6">
+              <p class="text-sm text-slate-600 leading-relaxed text-justify">
+                Estudo completo da arquitetura de computadores, identificação de componentes internos, montagem de máquinas, manutenção preventiva e corretiva, diagnóstico de falhas, limpeza técnica e eletrônica básica aplicada à informática.
+              </p>
+            </div>
+          </div>
+
+          <!-- Rodapé do Card com Botão -->
+          <div class="px-6 pb-6 pt-1">
+            <button 
+              type="button"
+              onclick="event.stopPropagation(); openDedicatedArea('hardware', document.getElementById('card-area-hardware'))" 
+              class="w-full py-2.5 px-4 rounded-xl border border-sky-500 text-sky-600 group-hover:bg-sky-600 group-hover:text-white font-semibold text-sm transition-all cursor-pointer flex items-center justify-center gap-2 shadow-2xs">
+              <span>Saiba +</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- CARD 2: SOFTWARE -->
+        <article 
+          id="card-area-software" 
+          onclick="openDedicatedArea('software', this)"
+          class="bg-white border border-slate-200/90 hover:border-emerald-400 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer group relative">
+          <!-- Faixa Superior Colorida -->
+          <div class="h-1.5 w-full bg-gradient-to-r from-emerald-400 to-teal-600"></div>
+
+          <div>
+            <!-- Título no Topo do Card -->
+            <div class="px-6 pt-5 pb-3.5 flex items-center justify-between border-b border-slate-100 group-hover:bg-emerald-50/40 transition-colors">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                </span>
+                <h3 class="text-lg font-bold text-slate-800 group-hover:text-emerald-700 transition-colors">Software</h3>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100/80 px-2.5 py-0.5 rounded-full">Pilar 02</span>
+            </div>
+            
+            <!-- Imagem do Card -->
+            <div class="px-6 pt-5">
+              <div class="aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-inner">
+                <img 
+                  src="https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=800&q=80" 
+                  onerror="this.src='https://placehold.co/600x380/e2e8f0/1e293b?text=Software+e+Sistemas'"
+                  alt="Terminal Linux e Sistemas Operacionais" 
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+            </div>
+
+            <!-- Breve Descrição -->
+            <div class="p-6">
+              <p class="text-sm text-slate-600 leading-relaxed text-justify">
+                Instalação, formatação e administração de sistemas operacionais (Windows e Linux), máquinas virtuais, configuração de servidores de arquivos, web e DHCP, além de automação com scripts e ferramentas essenciais de suporte.
+              </p>
+            </div>
+          </div>
+
+          <!-- Rodapé do Card com Botão -->
+          <div class="px-6 pb-6 pt-1">
+            <button 
+              type="button"
+              onclick="event.stopPropagation(); openDedicatedArea('software', document.getElementById('card-area-software'))" 
+              class="w-full py-2.5 px-4 rounded-xl border border-sky-500 text-sky-600 group-hover:bg-sky-600 group-hover:text-white font-semibold text-sm transition-all cursor-pointer flex items-center justify-center gap-2 shadow-2xs">
+              <span>Saiba +</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- CARD 3: REDES -->
+        <article 
+          id="card-area-redes" 
+          onclick="openDedicatedArea('redes', this)"
+          class="bg-white border border-slate-200/90 hover:border-sky-400 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer group relative">
+          <!-- Faixa Superior Colorida -->
+          <div class="h-1.5 w-full bg-gradient-to-r from-sky-400 to-blue-600"></div>
+
+          <div>
+            <!-- Título no Topo do Card -->
+            <div class="px-6 pt-5 pb-3.5 flex items-center justify-between border-b border-slate-100 group-hover:bg-sky-50/40 transition-colors">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="5" rx="1"/><path d="M12 7v4M4 11h16M4 11v4M20 11v4"/><rect x="2" y="15" width="4" height="5" rx="1"/><rect x="18" y="15" width="4" height="5" rx="1"/></svg>
+                </span>
+                <h3 class="text-lg font-bold text-slate-800 group-hover:text-sky-700 transition-colors">Redes</h3>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-sky-700 bg-sky-100/80 px-2.5 py-0.5 rounded-full">Pilar 03</span>
+            </div>
+            
+            <!-- Imagem do Card -->
+            <div class="px-6 pt-5">
+              <div class="aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-inner">
+                <img 
+                  src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80" 
+                  onerror="this.src='https://placehold.co/600x380/e2e8f0/1e293b?text=Redes+e+Cabeamento'"
+                  alt="Switch de Rede e Cabos RJ45" 
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+            </div>
+
+            <!-- Breve Descrição -->
+            <div class="p-6">
+              <p class="text-sm text-slate-600 leading-relaxed text-justify">
+                Planejamento e montagem de cabeamento estruturado, crimpagem de cabos de rede e fibra óptica, configuração de switches, roteadores, VLANs, redes Wi-Fi corporativas, protocolos TCP/IP e segurança perimetral.
+              </p>
+            </div>
+          </div>
+
+          <!-- Rodapé do Card com Botão -->
+          <div class="px-6 pb-6 pt-1">
+            <button 
+              type="button"
+              onclick="event.stopPropagation(); openDedicatedArea('redes', document.getElementById('card-area-redes'))" 
+              class="w-full py-2.5 px-4 rounded-xl border border-sky-500 text-sky-600 group-hover:bg-sky-600 group-hover:text-white font-semibold text-sm transition-all cursor-pointer flex items-center justify-center gap-2 shadow-2xs">
+              <span>Saiba +</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       GALERIA MULTIMÍDIA GERAL DA PÁGINA INICIAL (ABAS DE VÍDEOS, FOTOS E EVENTOS)
+  ====================================================================== -->
+  <section id="galeria-multimidia" class="py-14 sm:py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Cabeçalho e Abas -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 pb-6 border-b border-slate-200">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-2.5">
+            Vivência em Laboratório &amp; Eventos
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 tracking-tight">
+            Vídeos, Fotos e Eventos do Curso
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Alterne entre as abas para assistir às demonstrações práticas, ver fotos das aulas ou adicionar novos registros direto no site.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Botão para Adicionar Vídeo/Foto de Qualquer Local (Salvo no localStorage) -->
+          <button 
+            type="button" 
+            onclick="openAdminModal()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer">
+            <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+            <span>+ Adicionar Vídeo/Foto</span>
+          </button>
+
+          <!-- Seletor Principal de Abas (Vídeos vs Fotos) -->
+          <div class="inline-flex rounded-xl bg-slate-100 p-1.5 border border-slate-200">
+            <button 
+              type="button" 
+              id="main-tab-videos" 
+              onclick="switchMainTab('videos')"
+              class="flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-600 text-white shadow-xs transition-all cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span>Vídeos</span>
+            </button>
+
+            <button 
+              type="button" 
+              id="main-tab-fotos" 
+              onclick="switchMainTab('fotos')"
+              class="flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-sky-600 transition-all cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+              <span>Fotos</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtros Rápidos por Área (Incluindo Eventos) -->
+      <div class="flex flex-wrap items-center gap-2 mb-8">
+        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-1">Filtrar por área:</span>
+        <button type="button" onclick="filterMainMedia('todos')" id="filter-btn-todos" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-white transition-all cursor-pointer">Todos</button>
+        <button type="button" onclick="filterMainMedia('hardware')" id="filter-btn-hardware" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-amber-100 hover:text-amber-800 transition-all cursor-pointer">Hardware</button>
+        <button type="button" onclick="filterMainMedia('software')" id="filter-btn-software" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-emerald-100 hover:text-emerald-800 transition-all cursor-pointer">Software</button>
+        <button type="button" onclick="filterMainMedia('redes')" id="filter-btn-redes" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-sky-100 hover:text-sky-800 transition-all cursor-pointer">Redes</button>
+        <button type="button" onclick="filterMainMedia('eventos')" id="filter-btn-eventos" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-purple-100 hover:text-purple-800 transition-all cursor-pointer">Eventos</button>
+      </div>
+
+      <!-- Grid de Vídeos da Página Inicial -->
+      <div id="main-panel-videos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Renderizado via JS -->
+      </div>
+
+      <!-- Grid de Fotos da Página Inicial -->
+      <div id="main-panel-fotos" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Renderizado via JS -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       RODAPÉ DA PÁGINA INICIAL
+  ====================================================================== -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-slate-800">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-sky-400 mb-1">Feira das Profissões 2026</span>
+          <h3 class="text-lg sm:text-xl font-bold text-white">EEEP Paulo VI — Técnico em Redes de Computadores</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-xl">
+            Formando profissionais preparados para projetar, implementar e administrar infraestruturas de tecnologia e comunicação.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" onclick="openDedicatedArea('hardware')" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-amber-600 text-white text-xs font-semibold transition-colors cursor-pointer">Hardware</button>
+          <button type="button" onclick="openDedicatedArea('software')" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-emerald-600 text-white text-xs font-semibold transition-colors cursor-pointer">Software</button>
+          <button type="button" onclick="openDedicatedArea('redes')" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-sky-600 text-white text-xs font-semibold transition-colors cursor-pointer">Redes</button>
+          <button type="button" onclick="openDedicatedArea('eventos')" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-purple-600 text-white text-xs font-semibold transition-colors cursor-pointer">Eventos</button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p>© 2026 EEEP Paulo VI • Curso Técnico em Redes de Computadores.</p>
+        <p>Pronto para hospedagem no GitHub Pages.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       GUIA DEDICADA EM TELA CHEIA (Expande suavemente do card clicado)
+  ====================================================================== -->
+  <div id="dedicated-area-view" class="fixed inset-0 z-50 bg-white overflow-y-auto hidden">
+    <!-- Barra Superior Fixa da Guia Dedicada -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gray-200 px-4 sm:px-8 py-3.5 flex items-center justify-between shadow-xs">
+      <div class="flex items-center gap-3">
+        <button 
+          type="button" 
+          onclick="closeDedicatedView()" 
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs sm:text-sm font-bold transition-all cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+          </svg>
+          <span>Voltar ao Início</span>
+        </button>
+
+        <div class="hidden md:flex items-center pl-3 border-l border-gray-200">
+          <span class="text-xs font-extrabold tracking-tight text-gray-900">EEEP PAULO VI</span>
+          <span class="mx-2 text-gray-300">|</span>
+          <span id="ded-breadcrumb" class="text-xs font-bold uppercase tracking-wider text-sky-600">Área Técnica</span>
+        </div>
+      </div>
+
+      <!-- Abas Rápidas para Alternar entre Hardware, Software, Redes e Eventos -->
+      <div class="flex items-center gap-1 bg-gray-100 p-1 rounded-lg border border-gray-200 overflow-x-auto max-w-[55vw] sm:max-w-none">
+        <button type="button" id="ded-nav-hardware" onclick="switchDedicatedTab('hardware')" class="px-2.5 sm:px-3.5 py-1.5 rounded-md text-xs font-bold uppercase tracking-wider text-gray-600 hover:text-gray-900 transition-all cursor-pointer shrink-0">Hardware</button>
+        <button type="button" id="ded-nav-software" onclick="switchDedicatedTab('software')" class="px-2.5 sm:px-3.5 py-1.5 rounded-md text-xs font-bold uppercase tracking-wider text-gray-600 hover:text-gray-900 transition-all cursor-pointer shrink-0">Software</button>
+        <button type="button" id="ded-nav-redes" onclick="switchDedicatedTab('redes')" class="px-2.5 sm:px-3.5 py-1.5 rounded-md text-xs font-bold uppercase tracking-wider text-gray-600 hover:text-gray-900 transition-all cursor-pointer shrink-0">Redes</button>
+        <button type="button" id="ded-nav-eventos" onclick="switchDedicatedTab('eventos')" class="px-2.5 sm:px-3.5 py-1.5 rounded-md text-xs font-bold uppercase tracking-wider text-gray-600 hover:text-gray-900 transition-all cursor-pointer shrink-0">Eventos</button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openAdminModal(activeDedicatedArea)" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold uppercase tracking-wider transition-all cursor-pointer">
+          <span>+ Adicionar</span>
+        </button>
+        <button 
+          type="button" 
+          onclick="closeDedicatedView()" 
+          aria-label="Fechar Guia" 
+          class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-900 transition-colors cursor-pointer">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Conteúdo Interno da Guia Dedicada -->
+    <div id="dedicated-area-content" class="opacity-0">
+      <!-- Banner Exclusivo da Área Selecionada -->
+      <section class="relative w-full min-h-[280px] sm:min-h-[340px] flex items-center bg-slate-900 overflow-hidden">
+        <img id="ded-hero-img" src="" alt="" class="absolute inset-0 w-full h-full object-cover object-center opacity-35" />
+        <div id="ded-hero-overlay" class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/75 to-slate-900/50"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 py-12 text-white w-full">
+          <span id="ded-badge" class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-4 border">
+            Pilar Técnico
+          </span>
+          <h1 id="ded-title" class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
+            Título da Área
+          </h1>
+          <p id="ded-subtitle" class="text-sm sm:text-lg text-gray-200 max-w-3xl leading-relaxed">
+            Descrição detalhada da área técnica do curso.
+          </p>
+        </div>
+      </section>
+
+      <!-- Corpo da Guia Dedicada -->
+      <main class="max-w-6xl mx-auto px-4 sm:px-8 py-10 sm:py-14 space-y-12">
+        
+        <!-- Bloco 1: O que você domina / Destaques desta área -->
+        <section class="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 sm:p-8">
+          <h2 id="ded-skills-heading" class="text-lg sm:text-xl font-bold text-gray-900 mb-5 flex items-center gap-2.5">
+            <span id="ded-accent-dot" class="w-3 h-3 rounded-full bg-sky-600"></span>
+            <span>Principais Competências Práticas</span>
+          </h2>
+          <div id="ded-skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Preenchido via JS -->
+          </div>
+        </section>
+
+        <!-- Bloco 2: Abas Exclusivas de Vídeos e Fotos desta Área -->
+        <section>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-7 border-b border-gray-200">
+            <div>
+              <h2 id="ded-media-heading" class="text-xl sm:text-2xl font-bold text-gray-900">
+                Práticas em Laboratório
+              </h2>
+              <p class="text-xs sm:text-sm text-gray-500 mt-0.5">
+                Registros exclusivos de aulas práticas, projetos e apresentações desta área.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button 
+                type="button" 
+                onclick="openAdminModal(activeDedicatedArea)"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all cursor-pointer">
+                <span>+ Adicionar Mídia Aqui</span>
+              </button>
+
+              <!-- Seletor de Abas da Guia Dedicada -->
+              <div class="inline-flex rounded-xl bg-gray-100 p-1.5 border border-gray-200">
+                <button 
+                  type="button" 
+                  id="ded-tab-videos" 
+                  onclick="switchDedicatedMediaTab('videos')"
+                  class="flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-600 text-white shadow-xs transition-all cursor-pointer">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  <span>Vídeos (<span id="ded-count-videos">0</span>)</span>
+                </button>
+
+                <button 
+                  type="button" 
+                  id="ded-tab-fotos" 
+                  onclick="switchDedicatedMediaTab('fotos')"
+                  class="flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-gray-600 hover:text-gray-900 transition-all cursor-pointer">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                  </svg>
+                  <span>Fotos (<span id="ded-count-fotos">0</span>)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grid de Vídeos Exclusivos da Área -->
+          <div id="ded-panel-videos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Preenchido via JS -->
+          </div>
+
+          <!-- Grid de Fotos Exclusivas da Área -->
+          <div id="ded-panel-fotos" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Preenchido via JS -->
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL DE VÍDEO (LIGHTBOX)
+  ====================================================================== -->
+  <div id="video-modal" class="fixed inset-0 z-60 bg-black/85 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="relative w-full max-w-4xl bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden shadow-2xl animate-content-reveal">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-950">
+        <h3 id="modal-video-title" class="text-sm font-bold text-white">Vídeo da Prática</h3>
+        <button type="button" onclick="closeVideoPlayer()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="relative aspect-video w-full bg-black flex items-center justify-center">
+        <iframe id="modal-video-iframe" class="w-full h-full" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <video id="modal-video-native" class="w-full h-full hidden" controls playsinline></video>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL DE FOTO (LIGHTBOX)
+  ====================================================================== -->
+  <div id="photo-modal" class="fixed inset-0 z-60 bg-black/90 backdrop-blur-sm hidden flex items-center justify-center p-4" onclick="closePhotoLightbox()">
+    <div class="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl animate-content-reveal" onclick="event.stopPropagation()">
+      <button type="button" onclick="closePhotoLightbox()" class="absolute top-3 right-3 z-10 p-2 rounded-full bg-black/65 text-white hover:bg-black transition-colors cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div class="bg-slate-950 flex items-center justify-center max-h-[75vh] overflow-hidden">
+        <img id="modal-photo-img" src="" alt="" class="w-full h-auto max-h-[75vh] object-contain" />
+      </div>
+      <div class="p-5 bg-white">
+        <h3 id="modal-photo-title" class="text-base font-bold text-slate-900 mb-1">Título da Foto</h3>
+        <p id="modal-photo-desc" class="text-xs sm:text-sm text-slate-600">Descrição detalhada do registro fotográfico.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL DE ADMINISTRAÇÃO / ADICIONAR MÍDIA NO SITE (LINK OU ARQUIVO LOCAL)
+  ====================================================================== -->
+  <div id="admin-modal" class="fixed inset-0 z-70 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="relative max-w-xl w-full bg-white rounded-2xl shadow-2xl overflow-hidden animate-content-reveal my-8">
+      <div class="flex items-center justify-between px-6 py-4 bg-slate-900 text-white border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          </span>
+          <h3 class="text-base font-bold">Adicionar Vídeo ou Foto</h3>
+        </div>
+        <button type="button" onclick="closeAdminModal()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="media-form" onsubmit="handleAddNewMedia(event)" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+        <!-- Caixa de aviso amigável -->
+        <div id="admin-feedback" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Tipo de Mídia</label>
+            <select id="admin-type" onchange="toggleAdminFields()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-500">
+              <option value="foto">Foto / Imagem</option>
+              <option value="video">Vídeo</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Local / Área no Site</label>
+            <select id="admin-area" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-500">
+              <option value="hardware">Hardware</option>
+              <option value="software">Software</option>
+              <option value="redes">Redes</option>
+              <option value="eventos">Eventos</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Origem do Arquivo</label>
+          <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl border border-slate-200">
+            <button type="button" id="source-btn-file" onclick="setMediaSourceMode('file')" class="py-2 px-3 rounded-lg text-xs font-bold bg-white text-sky-700 shadow-2xs transition-all cursor-pointer">
+              📁 Do Dispositivo (PC/Celular)
+            </button>
+            <button type="button" id="source-btn-url" onclick="setMediaSourceMode('url')" class="py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+              🌐 Link / URL da Internet
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Título da Prática / Evento</label>
+          <input type="text" id="admin-title" required placeholder="Ex: Crimpagem de Cabos de Rede RJ45" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-800 focus:outline-none focus:border-sky-500" />
+        </div>
+
+        <!-- Campo de Upload de Arquivo Local -->
+        <div id="admin-file-group">
+          <label id="admin-file-label" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Escolher Arquivo do Dispositivo</label>
+          <label class="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed border-sky-300 hover:border-sky-500 rounded-xl bg-sky-50/40 hover:bg-sky-50 transition-colors cursor-pointer px-4 text-center">
+            <svg class="w-7 h-7 text-sky-600 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+            </svg>
+            <span id="admin-file-name" class="text-xs font-semibold text-slate-700">Clique para selecionar uma foto ou vídeo</span>
+            <span class="text-[11px] text-slate-400 mt-0.5">Salvo automaticamente no navegador (até ~4MB recomendado)</span>
+            <input type="file" id="admin-file-input" accept="image/*" onchange="handleFileSelected(this)" class="hidden" />
+          </label>
+        </div>
+
+        <!-- Campo de Link / URL -->
+        <div id="admin-url-group" class="hidden">
+          <label id="admin-url-label" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Link da Foto ou Vídeo</label>
+          <input type="text" id="admin-media-url" placeholder="Ex: https://... ou img/foto.jpg" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-800 focus:outline-none focus:border-sky-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Breve Descrição</label>
+          <textarea id="admin-desc" rows="2" required placeholder="Descreva o que foi realizado nesta atividade..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-800 focus:outline-none focus:border-sky-500"></textarea>
+        </div>
+
+        <div class="pt-3 flex items-center justify-between gap-3 border-t border-slate-100">
+          <button type="button" onclick="clearCustomLocalStorage()" class="text-[11px] font-semibold text-rose-600 hover:text-rose-700 underline cursor-pointer">
+            Limpar itens adicionados
+          </button>
+          <div class="flex items-center gap-2.5">
+            <button type="button" onclick="closeAdminModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold uppercase transition-colors cursor-pointer">Cancelar</button>
+            <button type="submit" id="admin-submit-btn" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold uppercase tracking-wider shadow-md transition-all cursor-pointer">Salvar no Site</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SCRIPT DE DADOS, NAVEGAÇÃO, ANIMAÇÃO FLIP E LOCALSTORAGE
+  ====================================================================== -->
+  <script>
+    // 1. INFORMAÇÕES DETALHADAS DE CADA ÁREA PARA A GUIA DEDICADA
+    const AREAS_INFO = {
+      hardware: {
+        title: 'Hardware & Arquitetura de Computadores',
+        badge: 'Pilar 01 • Infraestrutura Física',
+        badgeClasses: 'bg-amber-500/20 text-amber-200 border-amber-400/40',
+        dotColor: 'bg-amber-500',
+        heroImg: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80',
+        subtitle: 'Domine a estrutura física dos equipamentos: montagem completa de desktops e servidores, diagnóstico eletrônico, manutenção preventiva e corretiva em laboratório.',
+        skills: [
+          'Identificação e arquitetura de placas-mãe, processadores e memórias',
+          'Montagem completa de computadores e organização interna de cabos',
+          'Manutenção preventiva, limpeza técnica e troca de pasta térmica',
+          'Diagnóstico de falhas com multímetro e testes de fontes ATX',
+          'Configuração avançada de BIOS/UEFI e particionamento de discos',
+          'Boas práticas contra descarga eletrostática (ESD) em bancada'
+        ]
+      },
+      software: {
+        title: 'Software & Administração de Sistemas',
+        badge: 'Pilar 02 • Sistemas & Servidores',
+        badgeClasses: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40',
+        dotColor: 'bg-emerald-500',
+        heroImg: 'https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=1600&q=80',
+        subtitle: 'Administre ambientes corporativos em Linux e Windows Server, virtualize servidores, configure serviços essenciais de rede e automatize rotinas técnicas.',
+        skills: [
+          'Instalação, formatação e otimização de Windows e distribuições Linux',
+          'Administração via terminal Linux (Bash, permissões e gerenciamento de pacotes)',
+          'Virtualização de ambientes com VirtualBox, VMware e contêineres',
+          'Implantação de servidores DHCP, DNS, Apache/Nginx e Samba',
+          'Políticas de backup, controle de usuários e segurança de sistemas',
+          'Lógica de programação e scripts para automação de tarefas técnicas'
+        ]
+      },
+      redes: {
+        title: 'Redes de Computadores & Conectividade',
+        badge: 'Pilar 03 • Conectividade & Segurança',
+        badgeClasses: 'bg-sky-500/20 text-sky-200 border-sky-400/40',
+        dotColor: 'bg-sky-500',
+        heroImg: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1600&q=80',
+        subtitle: 'Projete, estruture e proteja redes locais e corporativas: do cabeamento estruturado e fibra óptica até o roteamento, VLANs e segurança de perímetro.',
+        skills: [
+          'Cabeamento estruturado, crimpagem padrão T568A/T568B e Patch Panels',
+          'Certificação e testes de continuidade com testador de cabos de rede',
+          'Configuração de switches gerenciáveis, VLANs e segmentação de tráfego',
+          'Roteamento estático e dinâmico, sub-redes IPv4/IPv6 e NAT',
+          'Implantação de redes sem fio (Wi-Fi corporativo) e análise de sinal',
+          'Segurança de redes: firewalls, VPNs e monitoramento de pacotes'
+        ]
+      },
+      eventos: {
+        title: 'Eventos, Feiras & Visitas Técnicas',
+        badge: 'Vivência Acadêmica • EEEP Paulo VI',
+        badgeClasses: 'bg-purple-500/20 text-purple-200 border-purple-400/40',
+        dotColor: 'bg-purple-500',
+        heroImg: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1600&q=80',
+        subtitle: 'Acompanhe a participação dos alunos do curso técnico em feiras científicas, palestras de tecnologia, visitas a provedores e eventos escolares.',
+        skills: [
+          'Mostras tecnológicas na Feira das Profissões da EEEP Paulo VI',
+          'Visitas técnicas a Data Centers e provedores de internet (ISPs)',
+          'Palestras e workshops sobre Segurança da Informação e Carreira em TI',
+          'Participação em olimpíadas de informática, robótica e redes',
+          'Apresentação de projetos integradores desenvolvidos pelas turmas',
+          'Integração entre escola, empresas concedentes de estágio e comunidade'
+        ]
+      }
+    };
+
+    // 2. LISTA PADRÃO DE VÍDEOS DAS PRÁTICAS (Edite aqui para fixar no GitHub)
+    const DEFAULT_VIDEOS = [
+      {
+        id: 1,
+        area: 'redes',
+        title: 'Crimpagem de Cabos Par Trançado (RJ45)',
+        description: 'Demonstração prática dos padrões T568A e T568B e teste de continuidade em laboratório.',
+        duration: '03:45',
+        thumbnail: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80',
+        videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ'
+      },
+      {
+        id: 2,
+        area: 'hardware',
+        title: 'Montagem Completa e Diagnóstico de Bancada',
+        description: 'Identificação de componentes da placa-mãe, instalação de processador, memória RAM e testes.',
+        duration: '05:12',
+        thumbnail: 'https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=800&q=80',
+        videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ'
+      },
+      {
+        id: 3,
+        area: 'software',
+        title: 'Configuração de Servidor Linux e DHCP',
+        description: 'Administração via terminal Linux, gerenciamento de pacotes e distribuição automática de IPs.',
+        duration: '04:20',
+        thumbnail: 'https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=800&q=80',
+        videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ'
+      },
+      {
+        id: 4,
+        area: 'eventos',
+        title: 'Apresentação na Feira das Profissões EEEP Paulo VI',
+        description: 'Estudantes demonstrando topologias de rede ao vivo e projetos de infraestrutura para visitantes.',
+        duration: '02:50',
+        thumbnail: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80',
+        videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ'
+      }
+    ];
+
+    // 3. LISTA PADRÃO DE FOTOS DAS PRÁTICAS (Edite aqui para fixar no GitHub)
+    const DEFAULT_FOTOS = [
+      {
+        id: 101,
+        area: 'hardware',
+        title: 'Bancada de Manutenção Preventiva',
+        description: 'Alunos realizando desmontagem, limpeza técnica e troca de pasta térmica em computadores.',
+        imageUrl: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 102,
+        area: 'redes',
+        title: 'Organização de Rack e Patch Panel',
+        description: 'Estruturação de cabos de rede e identificação de portas em switches gerenciáveis.',
+        imageUrl: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 103,
+        area: 'software',
+        title: 'Laboratório de Sistemas Operacionais',
+        description: 'Prática de virtualização e configuração de serviços de rede em máquinas virtuais.',
+        imageUrl: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 104,
+        area: 'eventos',
+        title: 'Visita Técnica e Workshop de Tecnologia',
+        description: 'Registro da turma participando de palestra e troca de experiências com profissionais de TI.',
+        imageUrl: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+
+    // Carrega itens salvos no localStorage junto com os itens padrão
+    function loadStoredItems(key, defaults) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return [...defaults];
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          return [...parsed, ...defaults];
+        }
+      } catch (e) {
+        // Ignora erro de leitura caso o navegador bloqueie storage
+      }
+      return [...defaults];
+    }
+
+    const VIDEOS_PRATICAS = loadStoredItems('eeep_videos_praticas', DEFAULT_VIDEOS);
+    const FOTOS_PRATICAS = loadStoredItems('eeep_fotos_praticas', DEFAULT_FOTOS);
+
+    // Estado Atual da Interface
+    let currentTab = 'videos';
+    let currentFilter = 'todos';
+    let activeDedicatedArea = null;
+    let activeDedicatedMediaTab = 'videos';
+    let lastTriggerElement = null;
+    let mediaSourceMode = 'file';
+
+    // Mapeamento de cores dos badges por área
+    const AREA_BADGES = {
+      hardware: { label: 'Hardware', classes: 'bg-amber-100 text-amber-800 border-amber-200' },
+      software: { label: 'Software', classes: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
+      redes:    { label: 'Redes',    classes: 'bg-sky-100 text-sky-800 border-sky-200' },
+      eventos:  { label: 'Eventos',  classes: 'bg-purple-100 text-purple-800 border-purple-200' }
+    };
+
+    // =========================================================================
+    // FUNÇÕES DO PAINEL PARA ADICIONAR VÍDEOS E FOTOS (ARQUIVO OU LINK)
+    // =========================================================================
+    function showAdminFeedback(msg, isError = false) {
+      const box = document.getElementById('admin-feedback');
+      if (!box) return;
+      box.textContent = msg;
+      box.className = isError
+        ? 'p-3 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200'
+        : 'p-3 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+      box.classList.remove('hidden');
+    }
+
+    function openAdminModal(defaultArea = null) {
+      const modal = document.getElementById('admin-modal');
+      const box = document.getElementById('admin-feedback');
+      if (box) box.classList.add('hidden');
+      if (defaultArea && document.getElementById('admin-area')) {
+        document.getElementById('admin-area').value = defaultArea;
+      }
+      if (modal) modal.classList.remove('hidden');
+      setMediaSourceMode('file');
+      toggleAdminFields();
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      if (modal) modal.classList.add('hidden');
+      const form = document.getElementById('media-form');
+      if (form) form.reset();
+      const fileNameLabel = document.getElementById('admin-file-name');
+      if (fileNameLabel) fileNameLabel.textContent = 'Clique para selecionar uma foto ou vídeo';
+    }
+
+    function setMediaSourceMode(mode) {
+      mediaSourceMode = mode;
+      const btnFile = document.getElementById('source-btn-file');
+      const btnUrl = document.getElementById('source-btn-url');
+      const fileGroup = document.getElementById('admin-file-group');
+      const urlGroup = document.getElementById('admin-url-group');
+
+      if (mode === 'file') {
+        btnFile.className = 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-sky-700 shadow-2xs transition-all cursor-pointer';
+        btnUrl.className = 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
+        fileGroup.classList.remove('hidden');
+        urlGroup.classList.add('hidden');
+      } else {
+        btnUrl.className = 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-sky-700 shadow-2xs transition-all cursor-pointer';
+        btnFile.className = 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
+        urlGroup.classList.remove('hidden');
+        fileGroup.classList.add('hidden');
+      }
+    }
+
+    function toggleAdminFields() {
+      const type = document.getElementById('admin-type').value;
+      const fileInput = document.getElementById('admin-file-input');
+      const urlInput = document.getElementById('admin-media-url');
+      const fileLabel = document.getElementById('admin-file-label');
+      const urlLabel = document.getElementById('admin-url-label');
+
+      if (type === 'foto') {
+        fileInput.accept = 'image/*';
+        fileLabel.textContent = 'Escolher Foto do Computador / Celular';
+        urlLabel.textContent = 'Link da Imagem (URL ou img/foto.jpg)';
+        urlInput.placeholder = 'Ex: https://... ou img/pratica-redes.jpg';
+      } else {
+        fileInput.accept = 'video/mp4,video/webm,video/ogg';
+        fileLabel.textContent = 'Escolher Vídeo MP4 do Dispositivo';
+        urlLabel.textContent = 'Link do Vídeo (YouTube ou .mp4)';
+        urlInput.placeholder = 'Ex: https://www.youtube.com/watch?v=... ou videos/aula.mp4';
+      }
+    }
+
+    function handleFileSelected(input) {
+      const file = input.files && input.files[0];
+      const label = document.getElementById('admin-file-name');
+      if (file && label) {
+        const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+        label.textContent = `Selecionado: ${file.name} (${sizeMB} MB)`;
+      }
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error('Falha ao ler o arquivo selecionado.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function normalizeVideoUrl(url) {
+      if (!url) return '';
+      if (url.includes('youtu.be/')) {
+        const id = url.split('youtu.be/')[1].split(/[?&]/)[0];
+        return `https://www.youtube.com/embed/${id}`;
+      }
+      if (url.includes('watch?v=')) {
+        const id = url.split('watch?v=')[1].split('&')[0];
+        return `https://www.youtube.com/embed/${id}`;
+      }
+      return url;
+    }
+
+    function saveCustomItemsToStorage() {
+      try {
+        const customVideos = VIDEOS_PRATICAS.filter(v => v.isCustom);
+        const customFotos = FOTOS_PRATICAS.filter(f => f.isCustom);
+        localStorage.setItem('eeep_videos_praticas', JSON.stringify(customVideos));
+        localStorage.setItem('eeep_fotos_praticas', JSON.stringify(customFotos));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function deleteCustomItem(type, id) {
+      if (type === 'video') {
+        const idx = VIDEOS_PRATICAS.findIndex(v => v.id === id);
+        if (idx !== -1) VIDEOS_PRATICAS.splice(idx, 1);
+      } else {
+        const idx = FOTOS_PRATICAS.findIndex(f => f.id === id);
+        if (idx !== -1) FOTOS_PRATICAS.splice(idx, 1);
+      }
+      saveCustomItemsToStorage();
+      renderGalleries();
+      if (activeDedicatedArea) populateDedicatedView(activeDedicatedArea);
+    }
+
+    function clearCustomLocalStorage() {
+      for (let i = VIDEOS_PRATICAS.length - 1; i >= 0; i--) {
+        if (VIDEOS_PRATICAS[i].isCustom) VIDEOS_PRATICAS.splice(i, 1);
+      }
+      for (let i = FOTOS_PRATICAS.length - 1; i >= 0; i--) {
+        if (FOTOS_PRATICAS[i].isCustom) FOTOS_PRATICAS.splice(i, 1);
+      }
+      try {
+        localStorage.removeItem('eeep_videos_praticas');
+        localStorage.removeItem('eeep_fotos_praticas');
+      } catch (e) {}
+      renderGalleries();
+      if (activeDedicatedArea) populateDedicatedView(activeDedicatedArea);
+      showAdminFeedback('Todos os itens adicionados localmente foram removidos.');
+    }
+
+    async function handleAddNewMedia(event) {
+      event.preventDefault();
+      const type = document.getElementById('admin-type').value;
+      const area = document.getElementById('admin-area').value;
+      const title = document.getElementById('admin-title').value.trim();
+      const desc = document.getElementById('admin-desc').value.trim();
+      const submitBtn = document.getElementById('admin-submit-btn');
+
+      let mediaData = '';
+
+      if (mediaSourceMode === 'file') {
+        const fileInput = document.getElementById('admin-file-input');
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) {
+          showAdminFeedback('Por favor, selecione uma foto ou vídeo do seu dispositivo.', true);
+          return;
+        }
+        if (file.size > 4.5 * 1024 * 1024) {
+          showAdminFeedback('Arquivo muito grande para o navegador (máx. ~4.5 MB). Para vídeos maiores, use a opção "Link / URL" com YouTube.', true);
+          return;
+        }
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Salvando...';
+        try {
+          mediaData = await readFileAsDataURL(file);
+        } catch (err) {
+          showAdminFeedback('Não foi possível ler o arquivo selecionado.', true);
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Salvar no Site';
+          return;
+        }
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Salvar no Site';
+      } else {
+        mediaData = document.getElementById('admin-media-url').value.trim();
+        if (!mediaData) {
+          showAdminFeedback('Por favor, cole o link da foto ou do vídeo.', true);
+          return;
+        }
+      }
+
+      if (type === 'video') {
+        const isLocalVideo = mediaData.startsWith('data:video') || mediaData.endsWith('.mp4') || mediaData.endsWith('.webm');
+        const finalUrl = isLocalVideo ? mediaData : normalizeVideoUrl(mediaData);
+
+        const newVideo = {
+          id: Date.now(),
+          isCustom: true,
+          isNativeVideo: isLocalVideo,
+          area: area,
+          title: title,
+          description: desc,
+          duration: 'Novo',
+          thumbnail: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80',
+          videoUrl: finalUrl
+        };
+        VIDEOS_PRATICAS.unshift(newVideo);
+        if (!saveCustomItemsToStorage()) {
+          VIDEOS_PRATICAS.shift();
+          showAdminFeedback('Memória do navegador cheia! Remova itens antigos ou use um arquivo menor.', true);
+          return;
+        }
+        switchMainTab('videos');
+      } else {
+        const newFoto = {
+          id: Date.now(),
+          isCustom: true,
+          area: area,
+          title: title,
+          description: desc,
+          imageUrl: mediaData
+        };
+        FOTOS_PRATICAS.unshift(newFoto);
+        if (!saveCustomItemsToStorage()) {
+          FOTOS_PRATICAS.shift();
+          showAdminFeedback('Memória do navegador cheia! Remova itens antigos ou use uma imagem menor.', true);
+          return;
+        }
+        switchMainTab('fotos');
+      }
+
+      closeAdminModal();
+      renderGalleries();
+      if (activeDedicatedArea) {
+        populateDedicatedView(activeDedicatedArea);
+      }
+    }
+
+    // =========================================================================
+    // FUNÇÕES DE REPRODUÇÃO DE VÍDEO E LIGHTBOX DE FOTOS
+    // =========================================================================
+    function openVideoPlayer(videoId) {
+      const video = VIDEOS_PRATICAS.find(v => v.id === videoId);
+      if (!video) return;
+      const titleEl = document.getElementById('modal-video-title');
+      const iframeEl = document.getElementById('modal-video-iframe');
+      const nativeEl = document.getElementById('modal-video-native');
+      const modalEl = document.getElementById('video-modal');
+
+      if (titleEl) titleEl.textContent = video.title;
+
+      const isNative = video.isNativeVideo || video.videoUrl.startsWith('data:video') || /\.(mp4|webm|ogg)$/i.test(video.videoUrl);
+
+      if (isNative) {
+        if (iframeEl) {
+          iframeEl.src = '';
+          iframeEl.classList.add('hidden');
+        }
+        if (nativeEl) {
+          nativeEl.src = video.videoUrl;
+          nativeEl.classList.remove('hidden');
+          nativeEl.play().catch(() => {});
+        }
+      } else {
+        if (nativeEl) {
+          nativeEl.pause();
+          nativeEl.src = '';
+          nativeEl.classList.add('hidden');
+        }
+        if (iframeEl) {
+          iframeEl.src = video.videoUrl;
+          iframeEl.classList.remove('hidden');
+        }
+      }
+
+      if (modalEl) modalEl.classList.remove('hidden');
+    }
+
+    function closeVideoPlayer() {
+      const iframeEl = document.getElementById('modal-video-iframe');
+      const nativeEl = document.getElementById('modal-video-native');
+      const modalEl = document.getElementById('video-modal');
+      if (iframeEl) iframeEl.src = '';
+      if (nativeEl) {
+        nativeEl.pause();
+        nativeEl.src = '';
+      }
+      if (modalEl) modalEl.classList.add('hidden');
+    }
+
+    function openPhotoLightbox(photoId) {
+      const foto = FOTOS_PRATICAS.find(f => f.id === photoId);
+      if (!foto) return;
+      document.getElementById('modal-photo-img').src = foto.imageUrl;
+      document.getElementById('modal-photo-title').textContent = foto.title;
+      document.getElementById('modal-photo-desc').textContent = foto.description;
+      document.getElementById('photo-modal').classList.remove('hidden');
+    }
+
+    function closePhotoLightbox() {
+      document.getElementById('photo-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO DAS GALERIAS DA PÁGINA INICIAL
+    // =========================================================================
+    function switchMainTab(tab) {
+      currentTab = tab;
+      const btnVideos = document.getElementById('main-tab-videos');
+      const btnFotos = document.getElementById('main-tab-fotos');
+      const panelVideos = document.getElementById('main-panel-videos');
+      const panelFotos = document.getElementById('main-panel-fotos');
+
+      if (tab === 'videos') {
+        btnVideos.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-600 text-white shadow-xs transition-all cursor-pointer';
+        btnFotos.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-sky-600 transition-all cursor-pointer';
+        panelVideos.classList.remove('hidden');
+        panelFotos.classList.add('hidden');
+      } else {
+        btnFotos.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-600 text-white shadow-xs transition-all cursor-pointer';
+        btnVideos.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-sky-600 transition-all cursor-pointer';
+        panelFotos.classList.remove('hidden');
+        panelVideos.classList.add('hidden');
+      }
+    }
+
+    function filterMainMedia(area) {
+      currentFilter = area;
+      ['todos', 'hardware', 'software', 'redes', 'eventos'].forEach(btnKey => {
+        const btn = document.getElementById(`filter-btn-${btnKey}`);
+        if (!btn) return;
+        if (btnKey === area) {
+          btn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-white transition-all cursor-pointer';
+        } else {
+          btn.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all cursor-pointer';
+        }
+      });
+      renderGalleries();
+    }
+
+    function renderGalleries() {
+      const panelVideos = document.getElementById('main-panel-videos');
+      const panelFotos = document.getElementById('main-panel-fotos');
+      if (!panelVideos || !panelFotos) return;
+
+      const filteredVideos = currentFilter === 'todos'
+        ? VIDEOS_PRATICAS
+        : VIDEOS_PRATICAS.filter(v => v.area === currentFilter);
+
+      const filteredFotos = currentFilter === 'todos'
+        ? FOTOS_PRATICAS
+        : FOTOS_PRATICAS.filter(f => f.area === currentFilter);
+
+      panelVideos.innerHTML = filteredVideos.map(video => {
+        const badge = AREA_BADGES[video.area] || { label: video.area, classes: 'bg-slate-100 text-slate-800 border-slate-200' };
+        const deleteBtn = video.isCustom
+          ? `<button type="button" onclick="event.stopPropagation(); deleteCustomItem('video', ${video.id})" title="Remover item" class="absolute top-2.5 right-2.5 z-10 p-1.5 rounded-lg bg-rose-600/90 hover:bg-rose-700 text-white shadow-md cursor-pointer">
+               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+             </button>`
+          : '';
+        return `
+          <div class="relative bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-col justify-between group">
+            ${deleteBtn}
+            <div>
+              <div class="relative aspect-video bg-slate-900 overflow-hidden cursor-pointer" onclick="openVideoPlayer(${video.id})">
+                <img src="${video.thumbnail}" onerror="this.src='https://placehold.co/640x360/0f172a/38bdf8?text=Video+da+Pratica'" alt="${video.title}" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300" />
+                <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                  <div class="w-12 h-12 rounded-full bg-sky-600/95 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                    <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </div>
+                </div>
+                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-md bg-black/75 text-white text-[11px] font-semibold">
+                  ${video.duration || 'Prática'}
+                </span>
+              </div>
+              <div class="p-5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badge.classes} mb-2">
+                  ${badge.label}
+                </span>
+                <h3 class="text-base font-bold text-slate-800 leading-snug mb-1.5">${video.title}</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">${video.description}</p>
+              </div>
+            </div>
+            <div class="px-5 pb-5">
+              <button type="button" onclick="openVideoPlayer(${video.id})" class="w-full py-2 px-3 rounded-xl border border-slate-200 hover:border-sky-500 hover:bg-sky-50/50 hover:text-sky-700 text-slate-700 text-xs font-semibold transition-colors cursor-pointer">
+                Assistir Prática
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      panelFotos.innerHTML = filteredFotos.map(foto => {
+        const badge = AREA_BADGES[foto.area] || { label: foto.area, classes: 'bg-slate-100 text-slate-800 border-slate-200' };
+        const deleteBtn = foto.isCustom
+          ? `<button type="button" onclick="event.stopPropagation(); deleteCustomItem('foto', ${foto.id})" title="Remover foto" class="absolute top-2.5 right-2.5 z-10 p-1.5 rounded-lg bg-rose-600/90 hover:bg-rose-700 text-white shadow-md cursor-pointer">
+               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+             </button>`
+          : '';
+        return `
+          <div class="relative bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs hover:shadow-lg transition-all group cursor-pointer" onclick="openPhotoLightbox(${foto.id})">
+            ${deleteBtn}
+            <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
+              <img src="${foto.imageUrl}" onerror="this.src='https://placehold.co/800x600/e2e8f0/1e293b?text=Foto+do+Laboratorio'" alt="${foto.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                <span class="text-white text-xs font-semibold flex items-center gap-1.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/>
+                  </svg>
+                  Clique para ampliar
+                </span>
+              </div>
+            </div>
+            <div class="p-5">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badge.classes} mb-2">
+                ${badge.label}
+              </span>
+              <h3 class="text-sm font-bold text-slate-800 mb-1">${foto.title}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">${foto.description}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // ANIMAÇÃO FLIP E GUIA DEDICADA (HARDWARE, SOFTWARE, REDES E EVENTOS)
+    // =========================================================================
+    function openDedicatedArea(areaKey, triggerEl = null) {
+      const info = AREAS_INFO[areaKey];
+      if (!info) return;
+
+      activeDedicatedArea = areaKey;
+      lastTriggerElement = triggerEl || document.getElementById(`card-area-${areaKey}`);
+
+      // Atualiza URL de forma segura
+      try {
+        history.pushState({ area: areaKey }, '', `#${areaKey}`);
+      } catch (e) {}
+
+      // Fecha menu mobile se estiver aberto
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenu) mobileMenu.classList.add('hidden');
+
+      populateDedicatedView(areaKey);
+
+      const view = document.getElementById('dedicated-area-view');
+      const content = document.getElementById('dedicated-area-content');
+      if (!view) return;
+
+      view.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      view.scrollTop = 0;
+
+      // Calcula animação FLIP a partir do card clicado
+      if (lastTriggerElement && lastTriggerElement.getBoundingClientRect) {
+        const rect = lastTriggerElement.getBoundingClientRect();
+        const scaleX = rect.width / window.innerWidth;
+        const scaleY = rect.height / window.innerHeight;
+
+        view.style.transition = 'none';
+        view.style.transform = `translate(${rect.left}px, ${rect.top}px) scale(${scaleX}, ${scaleY})`;
+        view.style.borderRadius = '24px';
+        view.style.opacity = '0.6';
+        content.style.opacity = '0';
+
+        // Força reflow
+        view.offsetHeight;
+
+        view.style.transition = 'transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, border-radius 0.45s ease';
+        view.style.transform = 'translate(0px, 0px) scale(1, 1)';
+        view.style.borderRadius = '0px';
+        view.style.opacity = '1';
+
+        setTimeout(() => {
+          content.style.opacity = '1';
+          content.classList.add('animate-content-reveal');
+        }, 160);
+      } else {
+        view.style.transform = 'none';
+        view.style.opacity = '1';
+        content.style.opacity = '1';
+      }
+    }
+
+    function closeDedicatedView() {
+      const view = document.getElementById('dedicated-area-view');
+      const content = document.getElementById('dedicated-area-content');
+      if (!view || view.classList.contains('hidden')) return;
+
+      try {
+        history.pushState(null, '', window.location.pathname);
+      } catch (e) {}
+
+      if (lastTriggerElement && lastTriggerElement.getBoundingClientRect) {
+        const rect = lastTriggerElement.getBoundingClientRect();
+        const scaleX = Math.max(0.05, rect.width / window.innerWidth);
+        const scaleY = Math.max(0.05, rect.height / window.innerHeight);
+
+        content.style.opacity = '0';
+        view.style.transition = 'transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease, border-radius 0.38s ease';
+        view.style.transform = `translate(${rect.left}px, ${rect.top}px) scale(${scaleX}, ${scaleY})`;
+        view.style.borderRadius = '24px';
+        view.style.opacity = '0';
+
+        setTimeout(() => {
+          view.classList.add('hidden');
+          view.style.transform = '';
+          view.style.opacity = '';
+          document.body.style.overflow = '';
+          activeDedicatedArea = null;
+        }, 380);
+      } else {
+        view.classList.add('hidden');
+        document.body.style.overflow = '';
+        activeDedicatedArea = null;
+      }
+    }
+
+    function switchDedicatedTab(areaKey) {
+      if (!AREAS_INFO[areaKey]) return;
+      activeDedicatedArea = areaKey;
+      lastTriggerElement = document.getElementById(`card-area-${areaKey}`) || null;
+      try {
+        history.replaceState({ area: areaKey }, '', `#${areaKey}`);
+      } catch (e) {}
+      const view = document.getElementById('dedicated-area-view');
+      if (view) view.scrollTo({ top: 0, behavior: 'smooth' });
+      populateDedicatedView(areaKey);
+    }
+
+    function populateDedicatedView(areaKey) {
+      const info = AREAS_INFO[areaKey];
+      if (!info) return;
+
+      document.getElementById('ded-breadcrumb').textContent = info.title;
+      document.getElementById('ded-hero-img').src = info.heroImg;
+      document.getElementById('ded-badge').textContent = info.badge;
+      document.getElementById('ded-badge').className = `inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-4 border ${info.badgeClasses}`;
+      document.getElementById('ded-title').textContent = info.title;
+      document.getElementById('ded-subtitle').textContent = info.subtitle;
+      document.getElementById('ded-accent-dot').className = `w-3 h-3 rounded-full ${info.dotColor}`;
+
+      // Atualiza botões de navegação superior da guia
+      ['hardware', 'software', 'redes', 'eventos'].forEach(key => {
+        const navBtn = document.getElementById(`ded-nav-${key}`);
+        if (!navBtn) return;
+        if (key === areaKey) {
+          navBtn.className = 'px-2.5 sm:px-3.5 py-1.5 rounded-md text-xs font-bold uppercase tracking-wider bg-sky-600 text-white shadow-xs transition-all cursor-pointer shrink-0';
+        } else {
+          navBtn.className = 'px-2.5 sm:px-3.5 py-1.5 rounded-md text-xs font-bold uppercase tracking-wider text-gray-600 hover:text-gray-900 transition-all cursor-pointer shrink-0';
+        }
+      });
+
+      // Preenche grade de competências
+      const skillsGrid = document.getElementById('ded-skills-grid');
+      skillsGrid.innerHTML = info.skills.map(skill => `
+        <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs">
+          <span class="w-5 h-5 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </span>
+          <span class="text-xs sm:text-sm font-medium text-slate-700 leading-snug">${skill}</span>
+        </div>
+      `).join('');
+
+      // Filtra mídias da área
+      const areaVideos = VIDEOS_PRATICAS.filter(v => v.area === areaKey);
+      const areaFotos = FOTOS_PRATICAS.filter(f => f.area === areaKey);
+
+      document.getElementById('ded-count-videos').textContent = areaVideos.length;
+      document.getElementById('ded-count-fotos').textContent = areaFotos.length;
+
+      const dedPanelVideos = document.getElementById('ded-panel-videos');
+      const dedPanelFotos = document.getElementById('ded-panel-fotos');
+
+      dedPanelVideos.innerHTML = areaVideos.length > 0 ? areaVideos.map(video => {
+        const deleteBtn = video.isCustom
+          ? `<button type="button" onclick="event.stopPropagation(); deleteCustomItem('video', ${video.id})" title="Remover item" class="absolute top-2.5 right-2.5 z-10 p-1.5 rounded-lg bg-rose-600/90 hover:bg-rose-700 text-white shadow-md cursor-pointer">
+               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+             </button>`
+          : '';
+        return `
+          <div class="relative bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-col justify-between group">
+            ${deleteBtn}
+            <div>
+              <div class="relative aspect-video bg-slate-900 overflow-hidden cursor-pointer" onclick="openVideoPlayer(${video.id})">
+                <img src="${video.thumbnail}" alt="${video.title}" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300" />
+                <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                  <div class="w-12 h-12 rounded-full bg-sky-600/95 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                    <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </div>
+                </div>
+                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-md bg-black/75 text-white text-[11px] font-semibold">${video.duration || 'Prática'}</span>
+              </div>
+              <div class="p-5">
+                <h3 class="text-base font-bold text-slate-800 mb-1.5">${video.title}</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">${video.description}</p>
+              </div>
+            </div>
+            <div class="px-5 pb-5">
+              <button type="button" onclick="openVideoPlayer(${video.id})" class="w-full py-2 px-3 rounded-xl border border-slate-200 hover:border-sky-500 hover:bg-sky-50/50 hover:text-sky-700 text-slate-700 text-xs font-semibold transition-colors cursor-pointer">
+                Assistir Prática
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('') : `<p class="text-sm text-slate-500 col-span-full py-6 text-center">Nenhum vídeo cadastrado ainda nesta área. Clique em "+ Adicionar Mídia Aqui" para incluir!</p>`;
+
+      dedPanelFotos.innerHTML = areaFotos.length > 0 ? areaFotos.map(foto => {
+        const deleteBtn = foto.isCustom
+          ? `<button type="button" onclick="event.stopPropagation(); deleteCustomItem('foto', ${foto.id})" title="Remover foto" class="absolute top-2.5 right-2.5 z-10 p-1.5 rounded-lg bg-rose-600/90 hover:bg-rose-700 text-white shadow-md cursor-pointer">
+               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+             </button>`
+          : '';
+        return `
+          <div class="relative bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs hover:shadow-lg transition-all group cursor-pointer" onclick="openPhotoLightbox(${foto.id})">
+            ${deleteBtn}
+            <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
+              <img src="${foto.imageUrl}" alt="${foto.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            </div>
+            <div class="p-5">
+              <h3 class="text-sm font-bold text-slate-800 mb-1">${foto.title}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">${foto.description}</p>
+            </div>
+          </div>
+        `;
+      }).join('') : `<p class="text-sm text-slate-500 col-span-full py-6 text-center">Nenhuma foto cadastrada ainda nesta área. Clique em "+ Adicionar Mídia Aqui" para incluir!</p>`;
+
+      switchDedicatedMediaTab(activeDedicatedMediaTab);
+    }
+
+    function switchDedicatedMediaTab(tab) {
+      activeDedicatedMediaTab = tab;
+      const btnVideos = document.getElementById('ded-tab-videos');
+      const btnFotos = document.getElementById('ded-tab-fotos');
+      const panelVideos = document.getElementById('ded-panel-videos');
+      const panelFotos = document.getElementById('ded-panel-fotos');
+
+      if (tab === 'videos') {
+        btnVideos.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-600 text-white shadow-xs transition-all cursor-pointer';
+        btnFotos.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-gray-600 hover:text-gray-900 transition-all cursor-pointer';
+        panelVideos.classList.remove('hidden');
+        panelFotos.classList.add('hidden');
+      } else {
+        btnFotos.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-600 text-white shadow-xs transition-all cursor-pointer';
+        btnVideos.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-gray-600 hover:text-gray-900 transition-all cursor-pointer';
+        panelFotos.classList.remove('hidden');
+        panelVideos.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // INICIALIZAÇÃO E EVENTOS GLOBAIS
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderGalleries();
+
+      // Controle do menu mobile
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+      }
+
+      // Tecla ESC fecha modais ou guia dedicada
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeVideoPlayer();
+          closePhotoLightbox();
+          closeAdminModal();
+          if (activeDedicatedArea) closeDedicatedView();
+        }
+      });
+
+      // Suporte a acesso direto por hash (#hardware, #software, #redes, #eventos)
+      const initialHash = window.location.hash.replace('#', '');
+      if (AREAS_INFO[initialHash]) {
+        openDedicatedArea(initialHash);
+      }
+    });
+  </script>
+
+  <!-- Supabase: banco de dados + armazenamento de fotos e vídeos -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-midias.js"></script>
+</body>
+</html>
