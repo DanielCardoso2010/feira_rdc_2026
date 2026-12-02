@@ -869,76 +869,10 @@
     };
 
     // 2. LISTA PADRÃO DE VÍDEOS DAS PRÁTICAS (Edite aqui para fixar no GitHub)
-    const DEFAULT_VIDEOS = [
-      {
-        id: 1,
-        area: 'redes',
-        title: 'Crimpagem de Cabos Par Trançado (RJ45)',
-        description: 'Demonstração prática dos padrões T568A e T568B e teste de continuidade em laboratório.',
-        duration: '03:45',
-        thumbnail: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80',
-        videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ'
-      },
-      {
-        id: 2,
-        area: 'hardware',
-        title: 'Montagem Completa e Diagnóstico de Bancada',
-        description: 'Identificação de componentes da placa-mãe, instalação de processador, memória RAM e testes.',
-        duration: '05:12',
-        thumbnail: 'https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=800&q=80',
-        videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ'
-      },
-      {
-        id: 3,
-        area: 'software',
-        title: 'Configuração de Servidor Linux e DHCP',
-        description: 'Administração via terminal Linux, gerenciamento de pacotes e distribuição automática de IPs.',
-        duration: '04:20',
-        thumbnail: 'https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=800&q=80',
-        videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ'
-      },
-      {
-        id: 4,
-        area: 'eventos',
-        title: 'Apresentação na Feira das Profissões EEEP Paulo VI',
-        description: 'Estudantes demonstrando topologias de rede ao vivo e projetos de infraestrutura para visitantes.',
-        duration: '02:50',
-        thumbnail: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80',
-        videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ'
-      }
-    ];
+    const DEFAULT_VIDEOS = [];
 
     // 3. LISTA PADRÃO DE FOTOS DAS PRÁTICAS (Edite aqui para fixar no GitHub)
-    const DEFAULT_FOTOS = [
-      {
-        id: 101,
-        area: 'hardware',
-        title: 'Bancada de Manutenção Preventiva',
-        description: 'Alunos realizando desmontagem, limpeza técnica e troca de pasta térmica em computadores.',
-        imageUrl: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=80'
-      },
-      {
-        id: 102,
-        area: 'redes',
-        title: 'Organização de Rack e Patch Panel',
-        description: 'Estruturação de cabos de rede e identificação de portas em switches gerenciáveis.',
-        imageUrl: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80'
-      },
-      {
-        id: 103,
-        area: 'software',
-        title: 'Laboratório de Sistemas Operacionais',
-        description: 'Prática de virtualização e configuração de serviços de rede em máquinas virtuais.',
-        imageUrl: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80'
-      },
-      {
-        id: 104,
-        area: 'eventos',
-        title: 'Visita Técnica e Workshop de Tecnologia',
-        description: 'Registro da turma participando de palestra e troca de experiências com profissionais de TI.',
-        imageUrl: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=900&q=80'
-      }
-    ];
+    const DEFAULT_FOTOS = [];
 
     // Carrega itens salvos no localStorage junto com os itens padrão
     function loadStoredItems(key, defaults) {
