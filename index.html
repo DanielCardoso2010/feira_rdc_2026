@@ -6,10 +6,10 @@
   <title>EEEP Paulo VI — Técnico em Redes de Computadores | Feira das Profissões 2026</title>
   <meta name="description" content="Apresentação do Curso Técnico em Redes de Computadores da EEEP Paulo VI na Feira das Profissões 2026. Conheça nossas práticas em Hardware, Software, Redes e Eventos." />
   
-  <!-- Tailwind CSS via CDN -->
+  <!-- Tailwind CSS via CDN (não precisa instalar nada para rodar no GitHub Pages) -->
   <script src="https://cdn.tailwindcss.com"></script>
   
-  <!-- Fonte Inter -->
+  <!-- Fonte Inter para leitura limpa e moderna -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -31,7 +31,11 @@
     }
   </script>
 
+  <!-- =====================================================================
+       CSS PERSONALIZADO DO SITE (Animações, Malha Tecnológica e Transições)
+  ====================================================================== -->
   <style>
+    /* Suporte para a animação FLIP de expansão da Guia Dedicada */
     #dedicated-area-view {
       will-change: transform, opacity, border-radius;
       transform-origin: top left;
@@ -52,11 +56,13 @@
       animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
+    /* Padrão sutil de malha tecnológica para o banner principal */
     .bg-tech-grid {
       background-image: radial-gradient(rgba(56, 189, 248, 0.16) 1px, transparent 1px);
       background-size: 24px 24px;
     }
 
+    /* Barra de rolagem estilizada */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -76,14 +82,15 @@
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-sky-600 selection:text-white">
 
   <!-- =====================================================================
-       CABEÇALHO PRINCIPAL
+       CABEÇALHO PRINCIPAL (Identidade Visual da EEEP Paulo VI)
   ====================================================================== -->
   <header id="inicio" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
         
-        <!-- Logo e Título -->
+        <!-- Lado Esquerdo: Logo Oficial da EEEP Paulo VI + Título + Ícone de Rede -->
         <a href="#inicio" onclick="closeDedicatedView()" class="flex items-center gap-3.5 group">
+          <!-- LINHA DA IMAGEM DA LOGO DA ESCOLA -->
           <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-yellow-300 border-2 border-yellow-400 shadow-sm flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform overflow-hidden p-0.5">
             <img 
               src="logopvi.jpeg" 
@@ -93,6 +100,7 @@
             />
           </div>
 
+          <!-- Nome da Escola e Curso -->
           <div class="leading-tight">
             <span class="block text-sm sm:text-base font-extrabold tracking-tight text-slate-900">
               EEEP PAULO VI
@@ -102,6 +110,7 @@
             </span>
           </div>
 
+          <!-- Ícone de Topologia de Rede -->
           <div class="hidden sm:flex items-center pl-2 border-l border-slate-200 text-slate-700 group-hover:text-sky-600 transition-colors">
             <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
               <rect x="8" y="2" width="8" height="6" rx="1.2"/>
@@ -113,7 +122,7 @@
           </div>
         </a>
 
-        <!-- Menu Desktop -->
+        <!-- Lado Direito: Menu de Navegação Desktop -->
         <nav class="hidden md:flex items-center space-x-1.5 lg:space-x-3">
           <a href="#inicio" onclick="closeDedicatedView()" class="px-3 py-2 rounded-lg text-xs font-semibold tracking-wider text-slate-600 hover:text-sky-600 hover:bg-sky-50/70 uppercase transition-colors">Início</a>
           <a href="#sobre-curso" onclick="closeDedicatedView()" class="px-3 py-2 rounded-lg text-xs font-semibold tracking-wider text-slate-600 hover:text-sky-600 hover:bg-sky-50/70 uppercase transition-colors">O Curso</a>
@@ -124,7 +133,7 @@
           <a href="#galeria-multimidia" onclick="closeDedicatedView(); switchMainTab('videos')" class="ml-1 px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold tracking-wider uppercase shadow-xs transition-all">Práticas</a>
         </nav>
 
-        <!-- Botão Mobile -->
+        <!-- Botão Menu Mobile -->
         <button id="mobile-menu-btn" type="button" aria-label="Abrir Menu" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:text-sky-600 hover:bg-slate-100 focus:outline-none">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
@@ -146,20 +155,25 @@
   </header>
 
   <!-- =====================================================================
-       BANNER PRINCIPAL (HERO)
+       BANNER PRINCIPAL (HERO) — Apresentação do Curso Técnico
   ====================================================================== -->
   <section id="sobre-curso" class="relative w-full min-h-[420px] sm:min-h-[470px] flex items-center justify-center bg-slate-950 overflow-hidden">
+    <!-- Imagem de Fundo com Efeito de Profundidade -->
     <img 
       src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1800&q=80" 
+      onerror="this.src='https://placehold.co/1600x600/0f172a/38bdf8?text=Curso+Tecnico+em+Redes+de+Computadores'"
       alt="Laboratório e Infraestrutura de Redes de Computadores" 
       class="absolute inset-0 w-full h-full object-cover object-center opacity-30 scale-105"
     />
+    <!-- Sobreposição em Gradiente + Malha Tecnológica -->
     <div class="absolute inset-0 bg-gradient-to-b from-slate-950/85 via-slate-900/80 to-slate-950/95"></div>
     <div class="absolute inset-0 bg-tech-grid opacity-60"></div>
 
+    <!-- Brilhos Decorativos Suaves -->
     <div class="pointer-events-none absolute -top-24 left-1/4 w-80 h-80 bg-sky-500/20 rounded-full blur-3xl"></div>
     <div class="pointer-events-none absolute -bottom-24 right-1/4 w-80 h-80 bg-emerald-500/15 rounded-full blur-3xl"></div>
 
+    <!-- Conteúdo Centralizado -->
     <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 py-14 sm:py-20 text-center text-white">
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold uppercase tracking-widest mb-6 backdrop-blur-xs">
         <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
@@ -174,6 +188,7 @@
         Aqui você conhece a formação que conecta o mundo digital: da montagem e manutenção de computadores até a administração de servidores, segurança cibernética e implantação de infraestruturas de redes corporativas com estágio curricular supervisionado.
       </p>
 
+      <!-- Botões de Ação Rápida -->
       <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-10">
         <a href="#pilares-curso" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm shadow-lg shadow-sky-900/40 transition-all flex items-center justify-center gap-2">
           <span>Explorar Áreas do Curso</span>
@@ -187,6 +202,7 @@
         </a>
       </div>
 
+      <!-- Indicadores Rápidos do Curso -->
       <div class="grid grid-cols-3 gap-3 sm:gap-6 max-w-2xl mx-auto pt-6 border-t border-white/10">
         <div>
           <span class="block text-xl sm:text-2xl font-extrabold text-white">3 Pilares</span>
@@ -205,11 +221,12 @@
   </section>
 
   <!-- =====================================================================
-       SEÇÃO DOS 3 PILARES
+       SEÇÃO DOS 3 QUADRADINHOS (HARDWARE, SOFTWARE E REDES)
   ====================================================================== -->
   <section id="pilares-curso" class="py-14 sm:py-20 bg-gradient-to-b from-white to-slate-50 border-b border-slate-200/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       
+      <!-- Título da Seção -->
       <div class="text-center mb-12 sm:mb-14">
         <span class="inline-block px-3 py-1 rounded-full bg-sky-50 border border-sky-200/80 text-sky-700 text-xs font-bold uppercase tracking-wider mb-3">
           Matriz Curricular Técnica
@@ -218,16 +235,23 @@
           O que você aprende na prática
         </h2>
         <p class="mt-3 text-sm sm:text-base text-slate-500 max-w-2xl mx-auto">
-          Conheça os três pilares fundamentais da formação técnica na EEEP Paulo VI.
+          Conheça os três pilares fundamentais da formação técnica na EEEP Paulo VI. Clique em qualquer card ou em <span class="font-semibold text-sky-600">Saiba +</span> para expandir uma guia completa com vídeos e fotos exclusivas.
         </p>
       </div>
 
+      <!-- Grid de 3 Colunas (Os 3 Quadradinhos) -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
 
-        <!-- HARDWARE -->
-        <article class="bg-white border border-slate-200/90 hover:border-amber-400 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden group relative">
+        <!-- CARD 1: HARDWARE -->
+        <article 
+          id="card-area-hardware" 
+          onclick="openDedicatedArea('hardware', this)"
+          class="bg-white border border-slate-200/90 hover:border-amber-400 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer group relative">
+          <!-- Faixa Superior Colorida -->
           <div class="h-1.5 w-full bg-gradient-to-r from-amber-400 to-orange-500"></div>
+
           <div>
+            <!-- Título no Topo do Card -->
             <div class="px-6 pt-5 pb-3.5 flex items-center justify-between border-b border-slate-100 group-hover:bg-amber-50/40 transition-colors">
               <div class="flex items-center gap-2.5">
                 <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
@@ -237,23 +261,51 @@
               </div>
               <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100/80 px-2.5 py-0.5 rounded-full">Pilar 01</span>
             </div>
+            
+            <!-- Imagem do Card -->
             <div class="px-6 pt-5">
               <div class="aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-inner">
-                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Hardware" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+                <img 
+                  src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" 
+                  onerror="this.src='https://placehold.co/600x380/e2e8f0/1e293b?text=Hardware+e+Manutencao'"
+                  alt="Componentes de Hardware e Placa-Mãe" 
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
               </div>
             </div>
+
+            <!-- Breve Descrição -->
             <div class="p-6">
               <p class="text-sm text-slate-600 leading-relaxed text-justify">
-                Estudo completo da arquitetura de computadores, identificação de componentes internos, montagem de máquinas, manutenção preventiva e corretiva, e diagnóstico de falhas.
+                Estudo completo da arquitetura de computadores, identificação de componentes internos, montagem de máquinas, manutenção preventiva e corretiva, diagnóstico de falhas, limpeza técnica e eletrônica básica aplicada à informática.
               </p>
             </div>
           </div>
+
+          <!-- Rodapé do Card com Botão -->
+          <div class="px-6 pb-6 pt-1">
+            <button 
+              type="button"
+              onclick="event.stopPropagation(); openDedicatedArea('hardware', document.getElementById('card-area-hardware'))" 
+              class="w-full py-2.5 px-4 rounded-xl border border-sky-500 text-sky-600 group-hover:bg-sky-600 group-hover:text-white font-semibold text-sm transition-all cursor-pointer flex items-center justify-center gap-2 shadow-2xs">
+              <span>Saiba +</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+              </svg>
+            </button>
+          </div>
         </article>
 
-        <!-- SOFTWARE -->
-        <article class="bg-white border border-slate-200/90 hover:border-emerald-400 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden group relative">
+        <!-- CARD 2: SOFTWARE -->
+        <article 
+          id="card-area-software" 
+          onclick="openDedicatedArea('software', this)"
+          class="bg-white border border-slate-200/90 hover:border-emerald-400 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer group relative">
+          <!-- Faixa Superior Colorida -->
           <div class="h-1.5 w-full bg-gradient-to-r from-emerald-400 to-teal-600"></div>
+
           <div>
+            <!-- Título no Topo do Card -->
             <div class="px-6 pt-5 pb-3.5 flex items-center justify-between border-b border-slate-100 group-hover:bg-emerald-50/40 transition-colors">
               <div class="flex items-center gap-2.5">
                 <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
@@ -263,23 +315,51 @@
               </div>
               <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100/80 px-2.5 py-0.5 rounded-full">Pilar 02</span>
             </div>
+            
+            <!-- Imagem do Card -->
             <div class="px-6 pt-5">
               <div class="aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-inner">
-                <img src="https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=800&q=80" alt="Software" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+                <img 
+                  src="https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=800&q=80" 
+                  onerror="this.src='https://placehold.co/600x380/e2e8f0/1e293b?text=Software+e+Sistemas'"
+                  alt="Terminal Linux e Sistemas Operacionais" 
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
               </div>
             </div>
+
+            <!-- Breve Descrição -->
             <div class="p-6">
               <p class="text-sm text-slate-600 leading-relaxed text-justify">
-                Instalação, formatação e administração de sistemas operacionais (Windows e Linux), máquinas virtuais, configuração de servidores de arquivos, web e DHCP.
+                Instalação, formatação e administração de sistemas operacionais (Windows e Linux), máquinas virtuais, configuração de servidores de arquivos, web e DHCP, além de automação com scripts e ferramentas essenciais de suporte.
               </p>
             </div>
           </div>
+
+          <!-- Rodapé do Card com Botão -->
+          <div class="px-6 pb-6 pt-1">
+            <button 
+              type="button"
+              onclick="event.stopPropagation(); openDedicatedArea('software', document.getElementById('card-area-software'))" 
+              class="w-full py-2.5 px-4 rounded-xl border border-sky-500 text-sky-600 group-hover:bg-sky-600 group-hover:text-white font-semibold text-sm transition-all cursor-pointer flex items-center justify-center gap-2 shadow-2xs">
+              <span>Saiba +</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+              </svg>
+            </button>
+          </div>
         </article>
 
-        <!-- REDES -->
-        <article class="bg-white border border-slate-200/90 hover:border-sky-400 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden group relative">
+        <!-- CARD 3: REDES -->
+        <article 
+          id="card-area-redes" 
+          onclick="openDedicatedArea('redes', this)"
+          class="bg-white border border-slate-200/90 hover:border-sky-400 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer group relative">
+          <!-- Faixa Superior Colorida -->
           <div class="h-1.5 w-full bg-gradient-to-r from-sky-400 to-blue-600"></div>
+
           <div>
+            <!-- Título no Topo do Card -->
             <div class="px-6 pt-5 pb-3.5 flex items-center justify-between border-b border-slate-100 group-hover:bg-sky-50/40 transition-colors">
               <div class="flex items-center gap-2.5">
                 <span class="w-8 h-8 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center">
@@ -289,16 +369,38 @@
               </div>
               <span class="text-[11px] font-bold uppercase tracking-wider text-sky-700 bg-sky-100/80 px-2.5 py-0.5 rounded-full">Pilar 03</span>
             </div>
+            
+            <!-- Imagem do Card -->
             <div class="px-6 pt-5">
               <div class="aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-inner">
-                <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80" alt="Redes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+                <img 
+                  src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80" 
+                  onerror="this.src='https://placehold.co/600x380/e2e8f0/1e293b?text=Redes+e+Cabeamento'"
+                  alt="Switch de Rede e Cabos RJ45" 
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
               </div>
             </div>
+
+            <!-- Breve Descrição -->
             <div class="p-6">
               <p class="text-sm text-slate-600 leading-relaxed text-justify">
-                Planejamento e montagem de cabeamento estruturado, crimpagem de cabos de rede e fibra óptica, configuração de switches, roteadores, VLANs e redes Wi-Fi corporativas.
+                Planejamento e montagem de cabeamento estruturado, crimpagem de cabos de rede e fibra óptica, configuração de switches, roteadores, VLANs, redes Wi-Fi corporativas, protocolos TCP/IP e segurança perimetral.
               </p>
             </div>
+          </div>
+
+          <!-- Rodapé do Card com Botão -->
+          <div class="px-6 pb-6 pt-1">
+            <button 
+              type="button"
+              onclick="event.stopPropagation(); openDedicatedArea('redes', document.getElementById('card-area-redes'))" 
+              class="w-full py-2.5 px-4 rounded-xl border border-sky-500 text-sky-600 group-hover:bg-sky-600 group-hover:text-white font-semibold text-sm transition-all cursor-pointer flex items-center justify-center gap-2 shadow-2xs">
+              <span>Saiba +</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+              </svg>
+            </button>
           </div>
         </article>
 
@@ -307,7 +409,90 @@
   </section>
 
   <!-- =====================================================================
-       RODAPÉ COM ENDEREÇO
+       GALERIA MULTIMÍDIA GERAL DA PÁGINA INICIAL (ABAS DE VÍDEOS, FOTOS E EVENTOS)
+  ====================================================================== -->
+  <section id="galeria-multimidia" class="py-14 sm:py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Cabeçalho e Abas -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 pb-6 border-b border-slate-200">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-2.5">
+            Vivência em Laboratório &amp; Eventos
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 tracking-tight">
+            Vídeos, Fotos e Eventos do Curso
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Alterne entre as abas para assistir às demonstrações práticas, ver fotos das aulas ou adicionar novos registros direto no site.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Botão para Adicionar Vídeo/Foto de Qualquer Local (Salvo no localStorage) -->
+          <button 
+            type="button" 
+            onclick="openAdminModal()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer">
+            <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+            <span>+ Adicionar Vídeo/Foto</span>
+          </button>
+
+          <!-- Seletor Principal de Abas (Vídeos vs Fotos) -->
+          <div class="inline-flex rounded-xl bg-slate-100 p-1.5 border border-slate-200">
+            <button 
+              type="button" 
+              id="main-tab-videos" 
+              onclick="switchMainTab('videos')"
+              class="flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-600 text-white shadow-xs transition-all cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span>Vídeos</span>
+            </button>
+
+            <button 
+              type="button" 
+              id="main-tab-fotos" 
+              onclick="switchMainTab('fotos')"
+              class="flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-sky-600 transition-all cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+              <span>Fotos</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtros Rápidos por Área (Incluindo Eventos) -->
+      <div class="flex flex-wrap items-center gap-2 mb-8">
+        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-1">Filtrar por área:</span>
+        <button type="button" onclick="filterMainMedia('todos')" id="filter-btn-todos" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-white transition-all cursor-pointer">Todos</button>
+        <button type="button" onclick="filterMainMedia('hardware')" id="filter-btn-hardware" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-amber-100 hover:text-amber-800 transition-all cursor-pointer">Hardware</button>
+        <button type="button" onclick="filterMainMedia('software')" id="filter-btn-software" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-emerald-100 hover:text-emerald-800 transition-all cursor-pointer">Software</button>
+        <button type="button" onclick="filterMainMedia('redes')" id="filter-btn-redes" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-sky-100 hover:text-sky-800 transition-all cursor-pointer">Redes</button>
+        <button type="button" onclick="filterMainMedia('eventos')" id="filter-btn-eventos" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-purple-100 hover:text-purple-800 transition-all cursor-pointer">Eventos</button>
+      </div>
+
+      <!-- Grid de Vídeos da Página Inicial -->
+      <div id="main-panel-videos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Renderizado via JS -->
+      </div>
+
+      <!-- Grid de Fotos da Página Inicial -->
+      <div id="main-panel-fotos" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Renderizado via JS -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       RODAPÉ DA PÁGINA INICIAL
   ====================================================================== -->
   <footer class="bg-slate-900 text-slate-300 border-t border-slate-800">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -318,41 +503,8 @@
           <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-xl">
             Formando profissionais preparados para projetar, implementar e administrar infraestruturas de tecnologia e comunicação.
           </p>
-
-          <!-- ENDEREÇO DA ESCOLA COM LINK PARA O MAPAS -->
-          <a 
-            href="https://www.google.com/maps/search/?api=1&query=Rua+Jorge+Dumar,+1841+-+Jardim+America,+Fortaleza+-+CE,+60410-425" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            class="inline-flex items-start sm:items-center gap-2 mt-3 text-xs sm:text-sm text-slate-300 hover:text-sky-400 transition-colors group">
-            <svg class="w-4 h-4 text-sky-400 shrink-0 mt-0.5 sm:mt-0 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-            </svg>
-            <span>Rua Jorge Dumar, 1841 — Jardim América, Fortaleza - CE, CEP 60410-425</span>
-          </a>
         </div>
-      </div>
 
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-        <p>&copy; 2026 EEEP Paulo VI • Curso Técnico em Redes de Computadores.</p>
-        <p>Pronto para hospedagem no GitHub Pages.</p>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    // Script básico para menu mobile
-    const btn = document.getElementById('mobile-menu-btn');
-    const menu = document.getElementById('mobile-menu');
-    if(btn && menu) {
-      btn.addEventListener('click', () => {
-        menu.classList.toggle('hidden');
-      });
-    }
-    function closeDedicatedView() {}
-    function openDedicatedArea(area) {}
-    function switchMainTab(tab) {}
-  </script>
-</body>
-</html>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" onclick="openDedicatedArea('hardware')" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-amber-600 text-white text-xs font-semibold transition-colors cursor-pointer">Hardware</button>
+          <button type="button" onclick="openDedicatedArea('software')" class="px
